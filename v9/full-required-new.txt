@@ -1,0 +1,200 @@
+# SolarScope – Complete Dashboard, Marketplace & Transaction Workflow Improvements
+
+Implement all the following improvements in SolarScope. First inspect the existing frontend, backend, database schema and functionality. Reuse existing components and logic wherever possible. Avoid duplicate features and do not break existing working modules.
+
+## 1. Bug Fixes – Buyer Dashboard
+
+**BUG-001: Missing Dashboard Sections**
+- Add separate My Orders and My Service Requests links/sections to the Buyer Dashboard sidebar.
+- Ensure both sections display the buyer's actual submitted records.
+
+**BUG-002: Project Count Mismatch**
+- Dashboard displays 9 total projects, but only 6 project cards are visible.
+- Fix the issue so all projects are displayed correctly.
+- Ensure project counts match actual records and filters.
+
+## 2. Dashboard Navigation
+
+- Add a **Home / Homepage** navigation option to the left sidebar of all dashboards (Buyer, Seller and Admin).
+- Clicking it should navigate to the public SolarScope homepage.
+- Keep dashboard navigation consistent across all roles.
+
+## 3. Shopping Cart & Checkout
+
+Implement a dedicated Shopping Cart system.
+
+**Product Details:**
+- Add an Add to Cart button.
+- Keep the existing Order Now option.
+
+**Shopping Cart:**
+- Create a dedicated Cart page.
+- Display product image, name, seller, unit price, quantity, subtotal and total.
+- Support quantity updates and item removal.
+- Group items by seller where applicable.
+- Add Continue Shopping and Proceed to Checkout.
+- Ensure cart data persists.
+
+**Checkout Workflow:**
+
+Cart → Checkout → Order Review → Place Order → Order Confirmation
+
+- Collect delivery address and contact phone.
+- Add strict frontend and backend validation.
+- Reject invalid or incomplete inputs with clear error messages.
+- Prevent order creation when validation fails.
+- Update stock only after successful order placement.
+- Connect successful orders to Buyer Dashboard → My Orders.
+
+## 4. Service Request System
+
+Implement a dedicated Service Request page.
+
+- Keep the existing Request Service button on Service Details.
+- Create a separate page for submitting service requests.
+- Include:
+  - Preferred Date (optional)
+  - Site Address
+  - Contact Phone
+  - Notes (optional)
+- Implement frontend and backend validation.
+- Reject invalid or incomplete required information.
+- Show a success confirmation after submission.
+- Save requests in the database.
+- Connect submitted requests to Buyer Dashboard → My Service Requests.
+- Make requests accessible to the correct seller.
+
+## 5. Buyer-Seller Product Order Management
+
+### Seller Dashboard
+Add a separate **Product Orders** section.
+
+Display:
+- Order ID
+- Buyer details
+- Product name
+- Quantity
+- Total amount
+- Delivery address
+- Contact phone
+- Order date
+- Current status
+
+Allow sellers to:
+- View complete order details.
+- Accept or reject orders.
+- Update accepted orders through:
+  Confirmed → Processing → Completed.
+
+### Buyer Dashboard
+- Display all submitted orders in My Orders.
+- Show order details and current status.
+- Reflect seller status updates automatically.
+
+## 6. Buyer-Seller Service Request Management
+
+### Seller Dashboard
+Add a separate **Service Requests** section.
+
+Display:
+- Request ID
+- Customer details
+- Requested service
+- Preferred date
+- Site address
+- Contact phone
+- Notes
+- Request date
+- Current status
+
+Allow sellers to:
+- View request details.
+- Accept or reject requests.
+- Update accepted requests through:
+  Accepted → Scheduled → In Progress → Completed.
+
+### Buyer Dashboard
+- Display submitted requests in My Service Requests.
+- Allow buyers to view request details and track progress.
+- Reflect seller updates correctly.
+
+## 7. Solar System Financing – Redesign Existing Installment Plans
+
+Do NOT completely remove the existing Installment Plans feature. Redesign it into a **Solar System Financing** system.
+
+### A. Seller Financing Plans
+- Remove installment plans from individual product detail pages.
+- Display seller financing plans on Seller Storefront/Profile.
+- Allow sellers to optionally create predefined plans for system capacities such as 5 kW, 10 kW and 15 kW.
+- Sellers can define:
+  - System capacity
+  - Estimated total system cost
+  - Down payment
+  - Duration
+  - Markup/interest rate
+  - Monthly installment
+  - Total payable amount
+- Sellers are not required to create predefined plans.
+
+### B. Compare Sellers
+- Display financing offers on the Compare Sellers page.
+- Allow buyers to compare financing options from different sellers for similar system capacities.
+- Show system capacity, down payment, duration, markup and monthly installment.
+
+### C. Custom Financing Requests
+- Connect financing with SolarScope CAD and project cost calculations.
+- After completing their solar design, buyers can request financing based on their actual system capacity and estimated project cost.
+- Example: A buyer with a 13 kW system can send a custom financing request to a seller.
+- Seller receives the request and can create a customized financing offer or decline it.
+
+### D. Buyer-Seller Financing Workflow
+- Buyers can view, accept or reject financing offers.
+- Sellers can manage predefined plans and incoming custom financing requests.
+- Connect all financing records to the respective Buyer and Seller Dashboards.
+- Display clear request and offer statuses.
+
+**Important:**
+- Do not create installment plans for every individual product.
+- Reuse existing installment functionality wherever possible.
+- SolarScope only manages financing plans, requests and offers. It does not process installment payments.
+
+## 8. Backend, Database & Security Requirements
+
+- Ensure all features use the existing backend and PostgreSQL database.
+- Create or update database tables and migrations only where necessary.
+- Connect every order, service request and financing request to the correct buyer and seller.
+- Enforce role-based access and ownership on the backend.
+- Buyers must only access their own records.
+- Sellers must only access orders, services and financing requests associated with their listings.
+- Prevent unauthorized status changes.
+- Persist all updates and status changes.
+- Ensure dashboard counts and records remain accurate.
+
+## 9. Final Testing Requirements
+
+Test complete workflows, not just individual UI pages.
+
+**Product Order:**
+Buyer → Add to Cart → Checkout → Place Order → Seller Receives Order → Accept/Reject → Update Status → Buyer Tracks Order.
+
+**Service Request:**
+Buyer → Service Details → Submit Request → Seller Receives Request → Accept/Reject → Schedule → Complete → Buyer Tracks Progress.
+
+**Financing:**
+Seller Creates Predefined Plan → Buyer Compares Sellers → Buyer Selects Plan.
+
+Also test:
+
+Buyer Creates Custom Solar Design → Requests Financing → Seller Receives Request → Seller Sends Custom Offer → Buyer Accepts/Rejects.
+
+**Final Instructions:**
+- Fix existing bugs and implement all requested functionality.
+- Preserve existing Solar CAD, project management, authentication, marketplace and other working features.
+- Maintain the existing SolarScope design system and responsive layout.
+- Do not use fake or hardcoded orders, requests, products or financing records.
+- Do not introduce duplicate pages or navigation links.
+- Verify frontend, backend, database operations and permissions.
+- Run relevant tests and resolve errors.
+- Provide a final summary of completed changes, database migrations, tests performed and any remaining issues.
+
+Work carefully across the existing codebase. Do not replace working functionality unnecessarily.

@@ -1,0 +1,809 @@
+SolarScope – 3 Implementation Modules
+Module 1 module1.txt
+Homepage & Navigation Restructuring
+
+Existing homepage update, navigation, content and design.
+
+
+Module 2 module2.txt
+Solar Marketplace
+
+Products, accessories, services, search, filters and details.
+
+
+Module 3 module3.txt
+Seller Comparison & Installment Plans
+
+Seller discovery, side-by-side comparison and financing plans.
+
+# SolarScope – Complete Website Restructuring & Marketplace Implementation
+
+## Project Overview
+
+I am developing SolarScope, a Rooftop Solar Engineering, CAD & Feasibility Platform.
+
+The platform combines three major areas:
+
+1. **Solar Engineering Platform:** Rooftop CAD, solar panel layout planning and preliminary energy/financial estimates.
+2. **Solar Marketplace:** Solar products, accessories and services.
+3. **Seller Comparison & Installment Plans:** Buyers can explore sellers, compare their available offerings and view installment plans.
+
+I already have an existing Next.js application with a homepage, authentication, dashboards and solar project functionality.
+
+Your task is to inspect the existing project and implement the updated website structure without breaking existing functionality.
+
+**IMPORTANT: Do not rebuild the project from scratch. Preserve the existing architecture, authentication, database, components and completed functionality wherever possible.**
+
+---
+
+# 1. Public Website and Login Access Rules
+
+Marketplace and Seller Comparison must be accessible without login.
+
+Visitors should be able to explore the platform before creating an account.
+
+### Public Access
+
+The following features must be accessible without authentication:
+
+- Homepage
+- Platform Information
+- How It Works
+- Marketplace
+- Product Details
+- Service Details
+- Seller Comparison
+- Seller Details
+- Installment Plans
+- Login
+- Signup
+- Contact Information
+
+### Login Required
+
+Authentication must be required when users attempt to perform protected actions.
+
+**Buyer actions:**
+
+- Create a Solar Project.
+- Save and manage projects.
+- Place a Product Order.
+- Submit a Service Request.
+- Track Orders and Service Requests.
+- Select or associate an Installment Plan with an Order.
+
+**Seller actions:**
+
+- Create Product Listings.
+- Update or delete their own Products.
+- Create Service Listings.
+- Update or delete their own Services.
+- Create and manage Installment Plans.
+- View incoming Orders.
+- Manage Service Requests.
+- Update Order and Request Status.
+
+If a visitor clicks a protected action without logging in, redirect them to the existing login/signup flow.
+
+After successful authentication, return them to the intended action where practical.
+
+Do not restrict public browsing of Marketplace, Seller Comparison or Installment Plans.
+
+---
+
+# 2. Updated Website Navigation
+
+The existing navigation currently contains:
+
+Platform | How It Works | Financials | Features | Marketplace | Contact | Sign In | Get Started
+
+Update it to the following structure.
+
+### Recommended Navigation
+
+**Left Side:**
+
+- SolarScope Logo
+
+**Center:**
+
+- Home
+- Platform
+- How It Works
+- Marketplace
+- Compare Sellers
+- About / Contact
+
+**Right Side:**
+
+- Sign In
+- Get Started
+
+### Navigation Behaviour
+
+| Navigation Item | Function                                      |
+| --------------- | --------------------------------------------- |
+| Home            | Open main homepage                            |
+| Platform        | Explain Rooftop CAD and engineering features  |
+| How It Works    | Explain the four-step workflow                |
+| Marketplace     | Open public Marketplace                       |
+| Compare Sellers | Open public Seller Comparison                 |
+| About / Contact | Open platform information and contact section |
+| Sign In         | Open existing login page                      |
+| Get Started     | Open existing registration flow               |
+
+Financials and Features do not need separate navigation items. Keep these as sections within the homepage or Platform page.
+
+Maintain responsive navigation for desktop, tablet and mobile.
+
+---
+
+# 3. Homepage Restructuring
+
+The current homepage should be reorganized rather than completely replaced.
+
+Preserve useful existing content, images, styling and components wherever appropriate.
+
+The updated homepage should have the following sections in this order.
+
+### Section 1 – Navigation
+
+Use the updated navigation structure described above.
+
+### Section 2 – Hero Section
+
+Suggested headline:
+
+**Design. Estimate. Power Your Future.**
+
+Suggested description:
+
+Plan rooftop solar layouts, review preliminary energy estimates, and explore solar products and services in one workspace.
+
+Primary CTA:
+
+- Start Free Project
+
+Secondary CTA:
+
+- Explore Marketplace
+
+Use an appropriate rooftop solar/cityscape visual.
+
+The Start Free Project action should use the existing authentication flow if the visitor is not logged in.
+
+### Section 3 – Platform Overview
+
+Heading:
+
+**Three Core Solutions. One Solar Workspace.**
+
+Introduce the three main areas:
+
+1. Rooftop CAD & Solar Design
+2. Energy & Financial Feasibility
+3. Solar Products & Services Marketplace
+
+Each section should have a short description and an appropriate link.
+
+### Section 4 – How SolarScope Works
+
+Heading:
+
+**From Rooftop to Feasibility Report**
+
+Show the four-step workflow:
+
+1. Locate a Rooftop – Search for a property and identify the usable rooftop area.
+2. Plan Panel Layout – Define roof boundaries, restricted areas and solar panel placement.
+3. Review Energy Estimates – Review preliminary generation, system cost and savings.
+4. Generate Feasibility Report – Prepare and export the project report.
+
+### Section 5 – Rooftop CAD
+
+Heading:
+
+**Interactive Rooftop CAD & Solar Layout Engine**
+
+Include:
+
+- Satellite Property Mapping
+- Roof Boundary Definition
+- Restricted Area Marking
+- Panel Placement
+- Panel Orientation and Spacing
+- Preliminary Layout Validation
+
+CTA:
+
+- Launch Solar Workspace
+
+Connect this CTA to the existing project functionality.
+
+### Section 6 – Energy and Financial Estimates
+
+Heading:
+
+**Understand Your Solar Project Before Investing**
+
+Show the estimates supported by the existing implementation:
+
+- Estimated Energy Generation
+- Estimated System Cost
+- Estimated Electricity Savings
+- Estimated Payback Period
+- Battery Backup Estimates, if supported
+
+Do not display fabricated fixed statistics.
+
+Use real project calculations where available. If no project data exists, use explanatory content rather than invented figures.
+
+### Section 7 – Marketplace Preview
+
+Heading:
+
+**Explore Solar Products & Services**
+
+Show a preview of available database listings.
+
+Include:
+
+- Solar Panels
+- Inverters
+- Batteries
+- Accessories
+- Solar Services
+
+Product cards should display actual seller-provided information.
+
+CTA:
+
+- Explore Full Marketplace
+
+This must open the dedicated Marketplace page.
+
+### Section 8 – Seller Comparison Preview
+
+Heading:
+
+**Find and Compare Solar Sellers**
+
+Introduce the ability to explore different sellers and compare their available offerings.
+
+Show comparison information supported by the database:
+
+- Seller Name
+- Available Products
+- Product Prices
+- Available Services
+- Service Pricing, if provided
+- Location, if provided
+
+CTA:
+
+- Compare Sellers
+
+This must open the dedicated Seller Comparison page.
+
+### Section 9 – Why SolarScope
+
+Heading:
+
+**Designed for Solar Planning. Built for Transparency.**
+
+Use genuine platform capabilities, such as:
+
+- Rooftop Planning Tools
+- Preliminary Energy Estimates
+- Solar Marketplace
+- Seller Product and Service Listings
+- Project Feasibility Reports
+- Centralized Solar Planning Workspace
+
+Do not claim unsupported certifications, supplier verification, installer accreditation or performance guarantees.
+
+### Section 10 – Frequently Asked Questions
+
+Keep the FAQ section and update its content to match the actual platform.
+
+Suggested questions:
+
+- How accurate are SolarScope energy estimates?
+- Can I design a rooftop layout for my property?
+- Can I browse solar products without creating an account?
+- How can I compare different solar sellers?
+- How do installment plans work?
+- Can I export a project feasibility report?
+
+### Section 11 – Contact Section
+
+Keep the existing contact section.
+
+Use actual project contact details if available.
+
+Do not retain fabricated names, email addresses, phone numbers or business addresses.
+
+If genuine details are unavailable, use neutral placeholders or remove those fields.
+
+### Section 12 – Footer
+
+Include:
+
+**Platform**
+
+- Rooftop CAD
+- Energy Modeling
+- How It Works
+
+**Marketplace**
+
+- Products
+- Services
+- Compare Sellers
+- Installment Plans
+
+**Account**
+
+- Create Account
+- Sign In
+
+**Contact**
+
+- Actual available contact information
+
+Preserve the existing SolarScope branding.
+
+---
+
+# 4. Dedicated Marketplace Page
+
+Create or update a separate Marketplace page.
+
+Suggested page:
+
+`/marketplace`
+
+The Marketplace must be public and accessible without login.
+
+### A. Marketplace Header
+
+Heading:
+
+**Solar Products & Services Marketplace**
+
+Description:
+
+Explore solar equipment, accessories and services listed by SolarScope sellers.
+
+Include:
+
+- Search bar
+- Compare Sellers link
+- Category navigation
+
+### B. Product Categories
+
+Provide category navigation for:
+
+- Solar Panels
+- Inverters
+- Batteries
+- Solar Accessories
+- Mounting Equipment
+- Other available product categories
+
+Categories should use existing database values where available.
+
+### C. Product Listings
+
+Display product cards with:
+
+- Seller-uploaded product image
+- Product name
+- Product category
+- Seller-entered price
+- Seller name
+- Stock availability
+- Product specifications
+- Installment availability, if applicable
+- View Details action
+
+Product information must come from the existing backend/database.
+
+### D. Accessories
+
+Display available accessories such as:
+
+- Cables
+- Connectors
+- Breakers
+- Mounting Accessories
+- Cleaning Equipment
+
+Only show actual listings stored in the database.
+
+### E. Solar Services
+
+Display available services such as:
+
+- Solar Installation
+- Cleaning
+- Maintenance
+- Inspection
+- Consultation
+- Site Assessment
+
+Each service card should display:
+
+- Seller-uploaded service image
+- Service name
+- Service category
+- Seller name
+- Service description
+- Seller-entered pricing, if available
+- Service region, if stored
+- View Details
+- Request Service
+
+### F. Search and Filters
+
+Product filters:
+
+- Category
+- Price Range
+- Seller
+- Availability
+- Installment Availability
+
+Service filters:
+
+- Service Category
+- Price Range
+- Seller
+- Service Region
+
+Sorting:
+
+- Recently Added
+- Price: Low to High
+- Price: High to Low
+- Name: A to Z
+
+### G. Product and Service Details
+
+Create appropriate detail views for products and services.
+
+Display all available information from the database.
+
+Include relevant actions:
+
+- Order Now
+- Request Service
+- View Seller
+- View Installment Plans, if available
+
+Protected actions must require Buyer authentication.
+
+### H. Marketplace Data Rules
+
+These rules are mandatory:
+
+1. Only active/published listings should be publicly visible.
+2. Seller-entered prices and descriptions must be displayed accurately.
+3. Do not invent product names, prices, sellers, reviews or ratings.
+4. Do not create fake marketplace listings just to fill the page.
+5. If no listings exist, display a professional empty state.
+6. Out-of-stock products must clearly show their availability status.
+7. Sellers must only manage their own listings.
+8. Product and service details must be loaded from the backend.
+
+---
+
+# 5. Dedicated Seller Comparison Page
+
+Create a separate public Seller Comparison page.
+
+Suggested page:
+
+`/compare-sellers`
+
+Its purpose is to help buyers discover sellers and compare their available products and services.
+
+### Page Structure
+
+**A. Header**
+
+Heading:
+
+**Compare Solar Sellers**
+
+Description:
+
+Explore available solar sellers and compare their products, services and pricing.
+
+**B. Search and Filters**
+
+Include:
+
+- Search by Seller Name
+- Search by Product
+- Search by Service
+- Filter by Product Category
+- Filter by Service Category
+- Filter by Location, if available
+
+**C. Seller Information**
+
+Each seller comparison entry should display available information:
+
+- Seller/Store Name
+- Store Image or Logo, if available
+- Location, if provided
+- Available Products
+- Available Services
+- Product Pricing
+- Service Pricing, if provided
+
+**D. Side-by-Side Comparison**
+
+Allow users to select multiple sellers and compare their available information in a clear comparison layout.
+
+Comparison should use actual database information.
+
+**E. Seller Details**
+
+Provide a View Seller action that opens the seller's public details page.
+
+**Important Restrictions:**
+
+- Do not create fake seller ratings.
+- Do not show fake reviews.
+- Do not show verification badges.
+- Do not claim sellers are verified or certified.
+- Do not invent missing location or pricing information.
+- Only compare fields that are actually available.
+
+Seller credential verification is outside the current project scope.
+
+---
+
+# 6. Dedicated Installment Plans Page
+
+Create a separate public Installment Plans page.
+
+Suggested page:
+
+`/installment-plans`
+
+Buyers should be able to view available installment plans without logging in.
+
+### A. Page Header
+
+Heading:
+
+**Flexible Solar Installment Plans**
+
+Description:
+
+Explore seller-provided installment options for available solar products.
+
+### B. Installment Plan Information
+
+Display:
+
+- Product Name
+- Product Image
+- Seller Name
+- Total Product Price
+- Down Payment
+- Installment Duration
+- Interest Rate, if applicable
+- Monthly Installment Amount
+- Plan Details
+- Select Plan
+
+Only display values provided by the seller or calculated using the actual plan configuration.
+
+### C. Seller Installment Management
+
+Sellers should be able to:
+
+- Create Installment Plans
+- Associate Plans with Their Products
+- Enter Down Payment
+- Set Installment Duration
+- Enter Interest Rate, if applicable
+- Review Monthly Installment Calculation
+- Activate or deactivate their plans
+- Update their own plans
+
+### D. Buyer Installment Selection
+
+Buyers should be able to:
+
+- View available plans.
+- Review plan details.
+- Select a plan.
+- Associate the selected plan with an order.
+
+Selecting a plan or associating it with an order must require Buyer authentication.
+
+**Important:** Real-money installment payment processing is outside the current project scope. Do not integrate a payment gateway.
+
+---
+
+# 7. Existing Website Content and Unsupported Claims
+
+Review the current homepage and remove or update claims that do not match the actual implementation.
+
+| Existing Content           | Required Change                              |
+| -------------------------- | -------------------------------------------- |
+| Real-Time Yield Simulation | Use Preliminary Energy Estimates             |
+| 51.2 kWh Daily Generation  | Remove fixed figure; use actual project data |
+| 12.5 Hrs Battery Backup    | Display only when calculated                 |
+| 84% Bill Reduction         | Remove unsupported fixed percentage          |
+| 3.4 Years Payback          | Use project-based estimates                  |
+| Verified Suppliers         | Use Seller Listings / Seller Information     |
+| Certified Installers       | Use Solar Services                           |
+| Tier-1 Hardware            | Use Seller-Listed Solar Products             |
+| 200+ Verified Products     | Remove unless supported by actual listings   |
+| 4.9 Ratings / Reviews      | Remove unless a genuine review system exists |
+| Sub-meter Accuracy         | Remove unsupported accuracy claim            |
+| Live Utility Tariffs       | Use preliminary financial assumptions        |
+| Live Meteorological Data   | Remove if not implemented                    |
+| 25-Year Lifecycle Analysis | Show only if actually implemented            |
+
+The platform provides preliminary solar design and feasibility estimates.
+
+Do not advertise capabilities that are not implemented.
+
+Also review the existing contact information. Remove fabricated names, email addresses, phone numbers and addresses.
+
+---
+
+# 8. Design and Theme Requirements
+
+The updated website must maintain the existing SolarScope design identity.
+
+Before making changes:
+
+1. Inspect the existing homepage.
+2. Identify the shared theme and CSS files.
+3. Inspect existing navigation, buttons, cards and layout components.
+4. Review existing responsive design.
+5. Reuse existing design patterns.
+
+### Design Rules
+
+- Maintain the existing SolarScope color palette.
+- Maintain existing typography.
+- Reuse existing buttons and card styles.
+- Keep consistent spacing and border radius.
+- Use consistent icons.
+- Maintain a professional solar/engineering visual identity.
+- Ensure desktop, tablet and mobile responsiveness.
+- Do not introduce an unrelated theme.
+- Avoid unnecessary animations and visual clutter.
+- Maintain accessibility and readable contrast.
+
+Do not introduce inline styles or a new global theme if the existing project has established styling conventions.
+
+---
+
+# 9. Development Instructions and Implementation Order
+
+Do not stop after providing a plan. Begin implementing the changes in the existing project.
+
+### Phase 1 – Inspect Existing Project
+
+Before coding:
+
+- Inspect the project structure.
+- Identify the current Next.js App Router structure.
+- Inspect existing homepage components.
+- Inspect authentication and role handling.
+- Inspect Buyer, Seller and Admin dashboards.
+- Inspect existing API endpoints.
+- Inspect PostgreSQL schema and marketplace-related tables.
+- Identify which marketplace features are already implemented.
+- Identify reusable components and shared CSS.
+
+Do not duplicate existing functionality.
+
+### Phase 2 – Homepage Restructuring
+
+- Update homepage section order.
+- Implement the new navigation.
+- Add Marketplace preview.
+- Add Seller Comparison preview.
+- Update unsupported claims.
+- Preserve the existing SolarScope visual identity.
+
+### Phase 3 – Marketplace
+
+- Implement Marketplace UI.
+- Connect product listings to the backend.
+- Connect accessories.
+- Connect service listings.
+- Implement search and filters.
+- Implement product and service details.
+- Add empty, loading and error states.
+
+### Phase 4 – Seller Comparison
+
+- Implement public seller discovery.
+- Add seller search and filters.
+- Add side-by-side comparison.
+- Connect all displayed information to actual backend data.
+
+### Phase 5 – Installment Plans
+
+- Implement public installment plan viewing.
+- Implement seller plan management.
+- Implement buyer plan selection.
+- Associate selected plans with orders where supported.
+
+### Phase 6 – Authentication and Permissions
+
+- Integrate protected actions with existing authentication.
+- Enforce Buyer and Seller permissions on the backend.
+- Ensure sellers cannot access or modify another seller's listings or orders.
+- Ensure public pages remain accessible without login.
+- Preserve existing Google Login, email/password Login and OTP functionality.
+
+### Phase 7 – Testing
+
+Test the following:
+
+- Homepage navigation.
+- Marketplace public browsing.
+- Product details.
+- Service details.
+- Seller comparison.
+- Installment plan viewing.
+- Protected actions without login.
+- Buyer actions after login.
+- Seller management after login.
+- Admin access separation.
+- Empty marketplace state.
+- Mobile responsiveness.
+- Existing Solar CAD functionality.
+- Existing authentication functionality.
+
+Run the available lint, type-check and build commands.
+
+Fix errors introduced by your changes.
+
+---
+
+# 10. Critical Instructions
+
+1. Do not rebuild the project from scratch.
+2. Do not delete or damage existing completed modules.
+3. Do not break authentication, OTP, Google Login or role functionality.
+4. Do not break the existing Solar CAD and project workflow.
+5. Do not create fake products, sellers, prices, services or reviews.
+6. Do not expose Seller Management to Buyers.
+7. Do not expose Admin functionality to Buyers or Sellers.
+8. Enforce permissions on the backend, not only through frontend visibility.
+9. Reuse existing database tables and API endpoints where appropriate.
+10. If a required backend feature is missing, inspect the current schema and implement only the necessary changes.
+11. Avoid unnecessary database migrations or destructive schema changes.
+12. Preserve existing design conventions and reusable components.
+13. Do not replace working features with mock data.
+14. Keep code organized and reusable.
+
+### Final Expected Result
+
+After implementation, SolarScope should have:
+
+- A professionally restructured public homepage.
+- A dedicated public Marketplace.
+- Public Product and Service Details.
+- A dedicated public Seller Comparison page.
+- A dedicated public Installment Plans page.
+- Authentication-protected Buyer and Seller actions.
+- Existing Buyer, Seller and Admin functionality preserved.
+- A consistent, responsive SolarScope design.
+
+**Start by inspecting the existing codebase, then implement the changes phase by phase. Do not merely explain what needs to be done.**

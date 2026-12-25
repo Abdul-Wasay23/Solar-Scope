@@ -1,0 +1,275 @@
+# SolarScope – Module 3: Seller Comparison & Installment Plans
+
+## Objective
+
+Implement two connected features in the existing SolarScope application:
+
+1. Public Seller Comparison.
+2. Public Installment Plans with Seller Management and Buyer Selection.
+
+First inspect the existing Marketplace implementation from Module 2, database schema, backend APIs, Seller dashboard, Buyer functionality and shared UI components.
+
+Reuse existing functionality wherever possible.
+
+Do not rebuild existing modules.
+
+# PART A – SELLER COMPARISON
+
+## 1. Seller Comparison Page
+
+Create a dedicated public page:
+
+`/compare-sellers`
+
+Heading:
+
+Compare Solar Sellers
+
+Description:
+
+Explore available solar sellers and compare their products, services and pricing.
+
+The page must be accessible without login.
+
+## 2. Search and Filters
+
+Include:
+
+- Search by Seller Name.
+- Search by Product.
+- Search by Service.
+- Filter by Product Category.
+- Filter by Service Category.
+- Filter by Location, if available.
+
+Filters must work with actual backend data.
+
+## 3. Seller Information
+
+Display available seller information:
+
+- Seller/Store Name.
+- Store Image or Logo, if available.
+- Location, if provided.
+- Available Products.
+- Available Services.
+- Product Pricing.
+- Service Pricing, if provided.
+
+Do not invent missing information.
+
+## 4. Side-by-Side Comparison
+
+Allow visitors to select multiple sellers and compare their available information in a clear comparison layout.
+
+Comparison fields may include:
+
+- Seller Name.
+- Products.
+- Product Categories.
+- Product Prices.
+- Available Services.
+- Service Pricing.
+- Location.
+
+Only show fields supported by actual database information.
+
+Provide a View Seller action that opens the seller's public details.
+
+## 5. Comparison Restrictions
+
+- Do not create fake ratings.
+- Do not create fake reviews.
+- Do not display unsupported verification badges.
+- Do not claim sellers are verified or certified.
+- Do not invent missing prices or locations.
+- Do not rank sellers using fabricated scores.
+
+Seller credential verification is outside the current project scope.
+
+# PART B – INSTALLMENT PLANS
+
+## 6. Installment Plans Page
+
+Create a dedicated public page:
+
+`/installment-plans`
+
+Heading:
+
+Flexible Solar Installment Plans
+
+Description:
+
+Explore seller-provided installment options for available solar products.
+
+Visitors must be able to browse available plans without login.
+
+## 7. Public Installment Plan Information
+
+Display:
+
+- Product Name.
+- Product Image.
+- Seller Name.
+- Total Product Price.
+- Down Payment.
+- Installment Duration.
+- Interest Rate, if applicable.
+- Monthly Installment Amount.
+- Plan Details.
+- Select Plan.
+
+Only display information provided by sellers or correctly calculated from actual plan configurations.
+
+## 8. Seller Installment Management
+
+Integrate installment management into the existing Seller dashboard.
+
+Sellers should be able to:
+
+- Create Installment Plans.
+- Associate Plans with Their Products.
+- Enter Down Payment.
+- Set Installment Duration.
+- Enter Interest Rate, if applicable.
+- Review Monthly Installment Calculation.
+- Activate or Deactivate their plans.
+- Update their own plans.
+- View their existing plans.
+
+Sellers must only manage installment plans associated with their own products.
+
+## 9. Buyer Installment Selection
+
+Buyers should be able to:
+
+- Browse available plans publicly.
+- View complete plan details.
+- Select an installment plan.
+- Associate the selected plan with a product order.
+
+Login must be required when selecting or associating a plan with an order.
+
+If the visitor is not logged in:
+- Redirect to existing login/signup.
+- Preserve the selected plan where practical.
+- Return to the intended action after successful authentication.
+
+## 10. Calculation and Data Integrity
+
+Use the actual installment configuration and a clearly defined calculation method.
+
+Validate:
+- Down payment cannot be negative.
+- Down payment must not exceed the product price.
+- Duration must be valid.
+- Interest rate must be valid.
+- Monthly installment must be calculated consistently.
+
+Clearly distinguish the down payment from the remaining installment balance.
+
+Do not invent plan values or use dummy plans.
+
+If no plans are available, display a professional empty state.
+
+## 11. Payment Scope Restriction
+
+Real-money payment processing is outside the project scope.
+
+Do not integrate:
+- Payment gateways.
+- Bank payment processing.
+- Real-money installment collection.
+- Automatic transaction settlement.
+
+The platform only allows sellers to define plans and buyers to view/select plans and associate them with orders.
+
+# PART C – ACCESS AND SECURITY
+
+## 12. Public Access
+
+Visitors can:
+- Browse Seller Comparison.
+- Search sellers.
+- Filter sellers.
+- Compare sellers.
+- View seller details.
+- Browse Installment Plans.
+- View installment details.
+
+## 13. Protected Actions
+
+Buyer login required:
+- Select an installment plan for an order.
+- Associate a plan with an order.
+
+Seller login required:
+- Create installment plans.
+- Update own installment plans.
+- Activate/deactivate own plans.
+
+Enforce all permissions on the backend.
+
+Do not allow one seller to access another seller's plans or products.
+
+Preserve existing authentication, OTP, Google Login and role functionality.
+
+# PART D – DESIGN AND INTEGRATION
+
+## 14. Design
+
+- Follow the existing SolarScope theme.
+- Reuse Marketplace components.
+- Reuse existing Seller dashboard design.
+- Maintain consistent typography, colors and spacing.
+- Ensure desktop, tablet and mobile responsiveness.
+- Avoid unrelated redesigns.
+
+## 15. Integration
+
+Ensure the following work together:
+
+- Marketplace product details.
+- Public seller details.
+- Seller Comparison.
+- Seller installment management.
+- Public Installment Plans.
+- Buyer order flow.
+- Selected installment plan association with an order.
+
+Do not duplicate existing Marketplace or authentication functionality.
+
+Inspect the current database before creating new tables or migrations.
+
+## 16. Testing and Completion
+
+Test:
+
+1. Public Seller Comparison access.
+2. Seller search and filters.
+3. Side-by-side comparison.
+4. Public seller details.
+5. Public Installment Plans.
+6. Seller plan creation.
+7. Seller plan editing.
+8. Seller ownership restrictions.
+9. Buyer plan selection.
+10. Selected plan association with an order.
+11. Login requirements.
+12. Invalid installment inputs.
+13. Empty states.
+14. Mobile responsiveness.
+15. Existing Marketplace functionality.
+16. Existing authentication and Solar CAD functionality.
+
+Run available lint, type-check and build commands.
+
+At completion, provide:
+- Summary of changes.
+- Files created or modified.
+- Database/API changes.
+- Tests performed.
+- Any pending issues.
+
+**Start by inspecting the existing implementation, then implement Module 3. Do not merely provide a plan.**

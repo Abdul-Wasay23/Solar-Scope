@@ -1,0 +1,249 @@
+# SolarScope – Module 2: Solar Marketplace Implementation
+
+## Objective
+
+Implement a complete public Solar Marketplace in the existing SolarScope application.
+
+The Marketplace must allow visitors to browse solar products, accessories and services without logging in.
+
+First inspect the existing codebase, PostgreSQL schema, FastAPI endpoints, authentication, Seller functionality and existing UI components.
+
+Do not rebuild existing modules.
+
+## 1. Marketplace Page
+
+Create or update the dedicated Marketplace page:
+
+`/marketplace`
+
+Heading:
+
+Solar Products & Services Marketplace
+
+Description:
+
+Explore solar equipment, accessories and services listed by SolarScope sellers.
+
+The page should include:
+- Marketplace search bar.
+- Product categories.
+- Solar product listings.
+- Accessories.
+- Solar services.
+- Compare Sellers link.
+- Installment Plans link.
+
+## 2. Product Categories
+
+Include relevant categories:
+
+- Solar Panels
+- Inverters
+- Batteries
+- Solar Accessories
+- Mounting Equipment
+- Other categories already supported by the database.
+
+Use existing category data wherever available.
+
+## 3. Product Listings
+
+Create reusable product cards.
+
+Each card should display:
+- Seller-uploaded product image.
+- Product name.
+- Category.
+- Seller-entered price.
+- Seller name.
+- Stock availability.
+- Available specifications.
+- Installment availability, if applicable.
+- View Details action.
+
+Product data must come from the existing backend/database.
+
+## 4. Accessories
+
+Support relevant accessories:
+
+- Cables
+- Connectors
+- Breakers
+- Mounting Accessories
+- Cleaning Equipment
+
+Display only actual database listings.
+
+## 5. Solar Services
+
+Support service categories:
+
+- Solar Installation
+- Cleaning
+- Maintenance
+- Inspection
+- Consultation
+- Site Assessment
+
+Each service card should show:
+- Service image.
+- Service name.
+- Category.
+- Seller name.
+- Description.
+- Seller-entered pricing, if available.
+- Service region, if available.
+- View Details.
+- Request Service.
+
+Sellers provide both products and services. Do not introduce a separate Service Provider role.
+
+## 6. Search, Filters and Sorting
+
+Product filters:
+- Category.
+- Price Range.
+- Seller.
+- Availability.
+- Installment Availability.
+
+Service filters:
+- Service Category.
+- Price Range.
+- Seller.
+- Service Region.
+
+Sorting:
+- Recently Added.
+- Price: Low to High.
+- Price: High to Low.
+- Name: A to Z.
+
+Ensure filters actually work with the displayed data.
+
+## 7. Product and Service Details
+
+Implement detail pages or reuse existing detail-page architecture.
+
+Display all available information from the database.
+
+Product details should include:
+- Product image.
+- Name and category.
+- Price.
+- Specifications.
+- Availability.
+- Seller details.
+- Installment availability.
+- Order Now action.
+
+Service details should include:
+- Service image.
+- Name and category.
+- Description.
+- Pricing, if available.
+- Seller details.
+- Service region, if available.
+- Request Service action.
+
+## 8. Public and Protected Access
+
+Public visitors can:
+- Browse Marketplace.
+- Search products.
+- Apply filters.
+- View product details.
+- Browse services.
+- View service details.
+- View seller information.
+- View available installment options.
+
+Buyer login is required to:
+- Place product orders.
+- Submit service requests.
+- Track orders and requests.
+- Select an installment plan for an order.
+
+If a visitor clicks a protected action without authentication:
+- Redirect to the existing login/signup flow.
+- Preserve the intended action where practical.
+- After successful login, return to the intended action.
+
+Do not create a new authentication system.
+
+## 9. Seller Ownership and Backend Security
+
+Sellers should only be able to:
+- Create their own products.
+- Edit their own products.
+- Delete their own products.
+- Create their own services.
+- Edit their own services.
+- Delete their own services.
+
+Enforce ownership and role permissions on the backend, not only in the frontend.
+
+Only active/published listings should be publicly visible.
+
+## 10. Data Integrity
+
+Mandatory rules:
+
+- Do not create fake products.
+- Do not create fake sellers.
+- Do not invent prices or specifications.
+- Do not invent ratings or reviews.
+- Do not show fabricated stock availability.
+- Do not use hardcoded mock data as actual marketplace data.
+- Display seller-entered information accurately.
+- Clearly identify out-of-stock products.
+- If no listings exist, display a professional empty state.
+- Include loading and error states.
+
+## 11. Design
+
+- Follow the existing SolarScope theme.
+- Reuse existing components and CSS.
+- Maintain consistent product and service cards.
+- Keep responsive layouts.
+- Ensure search and filters are usable on mobile.
+- Maintain visual consistency with the homepage from Module 1.
+
+## 12. Scope Restrictions
+
+Do not implement the full Seller Comparison or Installment Plan management in this module. Their dedicated implementation will happen in Module 3.
+
+Do not modify:
+- Existing Solar CAD functionality.
+- Existing authentication and OTP logic.
+- Existing Buyer/Seller/Admin role architecture.
+- Unrelated dashboard functionality.
+
+Inspect existing backend functionality before adding endpoints or database migrations. Reuse existing tables and APIs wherever possible.
+
+## 13. Testing and Completion
+
+Test:
+1. Public Marketplace access without login.
+2. Product listing display.
+3. Product search and filters.
+4. Service listing display.
+5. Product details.
+6. Service details.
+7. Order action authentication.
+8. Service request authentication.
+9. Seller ownership restrictions.
+10. Empty, loading and error states.
+11. Desktop and mobile responsiveness.
+
+Run lint, type-check and build commands where available.
+
+At completion, provide:
+- Summary of changes.
+- Files created or modified.
+- APIs and database changes, if any.
+- Tests performed.
+- Pending issues.
+
+**Start by inspecting the existing implementation, then build Module 2. Do not merely provide a plan.**

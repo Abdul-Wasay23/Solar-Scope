@@ -1,0 +1,260 @@
+# SolarScope – Module 1: Homepage & Navigation Restructuring
+
+## Objective
+
+Restructure the existing SolarScope homepage into a professional public-facing landing page.
+
+The current homepage already exists. Do not rebuild it from scratch.
+
+First inspect the existing Next.js project, homepage components, CSS, shared theme, navigation and existing functionality.
+
+Implement only the homepage and navigation changes described below.
+
+## 1. Updated Navigation
+
+Replace the current navigation:
+
+Platform | How It Works | Financials | Features | Marketplace | Contact | Sign In | Get Started
+
+With:
+
+**Left:**
+- SolarScope Logo
+
+**Center:**
+- Home
+- Platform
+- How It Works
+- Marketplace
+- Compare Sellers
+- About / Contact
+
+**Right:**
+- Sign In
+- Get Started
+
+Navigation links for Marketplace and Compare Sellers should be prepared to open their dedicated public pages in future modules. Do not create incomplete duplicate pages in this module.
+
+Financials and Features should remain as homepage sections rather than separate navigation items.
+
+Ensure responsive navigation on desktop, tablet and mobile.
+
+## 2. Homepage Structure
+
+Reorganize the existing homepage in this order:
+
+### Section 1 – Hero
+
+Headline:
+
+Design. Estimate. Power Your Future.
+
+Description:
+
+Plan rooftop solar layouts, review preliminary energy estimates, and explore solar products and services in one workspace.
+
+Buttons:
+- Start Free Project
+- Explore Marketplace
+
+Use the existing SolarScope visual identity and suitable rooftop solar imagery.
+
+Start Free Project must connect to the existing project creation/authentication flow.
+
+### Section 2 – Platform Overview
+
+Heading:
+
+Three Core Solutions. One Solar Workspace.
+
+Show three areas:
+
+1. Rooftop CAD & Solar Design
+2. Energy & Financial Feasibility
+3. Solar Products & Services Marketplace
+
+Each should have a short description.
+
+### Section 3 – How It Works
+
+Heading:
+
+From Rooftop to Feasibility Report
+
+Show four steps:
+
+1. Locate a Rooftop
+2. Plan Panel Layout
+3. Review Energy Estimates
+4. Generate Feasibility Report
+
+### Section 4 – Rooftop CAD
+
+Heading:
+
+Interactive Rooftop CAD & Solar Layout Engine
+
+Include:
+- Satellite Property Mapping
+- Roof Boundary Definition
+- Restricted Area Marking
+- Panel Placement
+- Panel Orientation and Spacing
+- Preliminary Layout Validation
+
+Button: Launch Solar Workspace.
+
+Connect it to the existing Solar CAD/project functionality.
+
+### Section 5 – Energy and Financial Estimates
+
+Heading:
+
+Understand Your Solar Project Before Investing
+
+Show only supported estimates:
+- Estimated Energy Generation
+- Estimated System Cost
+- Estimated Electricity Savings
+- Estimated Payback Period
+- Battery Backup Estimates, if implemented
+
+Do not use fabricated statistics.
+
+### Section 6 – Marketplace Preview
+
+Heading:
+
+Explore Solar Products & Services
+
+Display a small preview of actual available marketplace listings, if the backend already supports them.
+
+Include relevant product/service categories.
+
+Button: Explore Full Marketplace.
+
+Link to the future dedicated Marketplace page.
+
+### Section 7 – Seller Comparison Preview
+
+Heading:
+
+Find and Compare Solar Sellers
+
+Briefly explain how buyers can compare available seller products, services and prices.
+
+Button: Compare Sellers.
+
+Link to the future dedicated Seller Comparison page.
+
+### Section 8 – Why SolarScope
+
+Heading:
+
+Designed for Solar Planning. Built for Transparency.
+
+Highlight genuine implemented capabilities:
+- Rooftop Planning Tools
+- Preliminary Energy Estimates
+- Solar Marketplace
+- Seller Product and Service Listings
+- Project Feasibility Reports
+
+### Section 9 – Frequently Asked Questions
+
+Keep the existing FAQ section.
+
+Update questions to match actual functionality:
+- How accurate are SolarScope energy estimates?
+- Can I design a rooftop layout for my property?
+- Can I browse products without an account?
+- How can I compare solar sellers?
+- How do installment plans work?
+- Can I export a feasibility report?
+
+### Section 10 – Contact
+
+Keep the existing contact section.
+
+Remove fabricated names, email addresses, phone numbers and addresses. Use genuine project information if available.
+
+### Section 11 – Footer
+
+Include:
+
+Platform:
+- Rooftop CAD
+- Energy Modeling
+- How It Works
+
+Marketplace:
+- Products
+- Services
+- Compare Sellers
+- Installment Plans
+
+Account:
+- Create Account
+- Sign In
+
+Contact:
+- Actual available contact details
+
+## 3. Remove Unsupported Claims
+
+Review the current homepage and remove or correct unsupported claims.
+
+Examples:
+- Real-Time Yield Simulation → Preliminary Energy Estimates
+- Verified Suppliers → Seller Listings
+- Certified Installers → Solar Services
+- Fixed generation and savings statistics → Actual project-based estimates
+- Fake reviews and ratings → Remove unless implemented
+- 200+ Verified Products → Remove unless supported by actual listings
+- Sub-meter Accuracy → Remove if unsupported
+- Live Utility Tariffs → Remove if not implemented
+- 25-Year Lifecycle Analysis → Keep only if implemented
+
+Do not advertise features that the actual application does not provide.
+
+## 4. Design Requirements
+
+- Reuse the existing SolarScope theme.
+- Preserve the current color palette and typography.
+- Reuse existing buttons, cards, spacing and components.
+- Maintain responsive layouts.
+- Keep a professional solar engineering appearance.
+- Do not introduce an unrelated theme.
+- Follow existing CSS conventions.
+- Avoid unnecessary inline styles and duplicate components.
+
+## 5. Critical Restrictions
+
+- Do not rebuild the project.
+- Do not modify authentication logic.
+- Do not modify database schemas.
+- Do not modify Buyer, Seller or Admin dashboards.
+- Do not modify existing Solar CAD functionality.
+- Do not break existing navigation or project creation.
+- Do not introduce fake marketplace data.
+- Do not implement the full Marketplace, Seller Comparison or Installment Plans in this module.
+
+## 6. Testing and Completion
+
+After implementation:
+
+1. Test all homepage navigation links.
+2. Test all CTA buttons.
+3. Test Start Free Project with existing authentication.
+4. Check desktop, tablet and mobile layouts.
+5. Run available lint and build commands.
+6. Fix errors caused by your changes.
+
+At completion, provide:
+- Summary of changes.
+- Files created or modified.
+- Features completed.
+- Tests performed.
+- Any pending issues.
+
+**Start by inspecting the existing project and then implement Module 1. Do not merely provide a plan.**
